@@ -1,5 +1,6 @@
-import { Controller, Post, Body } from '@nestjs/common';
+import { Controller, Post, Body, ValidationPipe } from '@nestjs/common';
 import { AuthService } from '../service/auth.service';
+import { validateHeaderName } from 'http';
 
 @Controller('auth')
 export class AuthController {
@@ -10,5 +11,13 @@ export class AuthController {
     console.log('Login recibido:', loginDto);
     return this.authService.login(loginDto);
     
+    
+  // async function bootstrap() {
+  //   app.useGlobalPipes(new ValidationPipe({
+  //     transform: true,
+  //     whitelist: true,
+  //     forbidNonWhitelisted: true
+  //   }))
+  // }
   }
 }
